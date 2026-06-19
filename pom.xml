@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.github.scorpio-datalake</groupId>
+  <artifactId>rdp-java-uber-ml-cookbook</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>jar</packaging>
+  <name>rdp-java-uber-ml-cookbook</name>
+  <description>GB-scale NYC Uber ETL + airport ML features with rust-data-processing on the JVM (Maven Central, no Rust install)</description>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>21</maven.compiler.release>
+    <rdp.jvm.version>0.3.5</rdp.jvm.version>
+    <!-- Change if not on Windows x86_64 — see docs/java/NATIVE_ARTIFACT_PACKAGING.md -->
+    <rdp.jvm.native.classifier>windows-x86_64</rdp.jvm.native.classifier>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.github.scorpio-datalake.rust-data-processing</groupId>
+      <artifactId>rust-data-processing-jvm</artifactId>
+      <version>${rdp.jvm.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.github.scorpio-datalake.rust-data-processing</groupId>
+      <artifactId>rdp-jvm-sys</artifactId>
+      <version>${rdp.jvm.version}</version>
+      <classifier>${rdp.jvm.native.classifier}</classifier>
+    </dependency>
+    <dependency>
+      <groupId>org.json</groupId>
+      <artifactId>json</artifactId>
+      <version>20250107</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <release>${maven.compiler.release}</release>
+          <compilerArgs>
+            <arg>--enable-preview</arg>
+          </compilerArgs>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.0</version>
+        <configuration>
+          <cleanupDaemonThreads>false</cleanupDaemonThreads>
+          <jvmArgs>
+            <jvmArg>--enable-preview</jvmArg>
+            <jvmArg>--enable-native-access=ALL-UNNAMED</jvmArg>
+          </jvmArgs>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

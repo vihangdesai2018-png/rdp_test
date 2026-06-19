@@ -1,0 +1,13 @@
+{
+  "fields": [
+    { "name": "PULocationID", "data_type": "Int64" },
+    { "name": "DOLocationID", "data_type": "Int64" },
+    { "name": "trip_miles", "data_type": "Float64" },
+    { "name": "trip_time", "data_type": "Int64" },
+    { "name": "base_passenger_fare", "data_type": "Float64" },
+    { "name": "airport_fee", "data_type": "Float64" },
+    { "name": "tips", "data_type": "Float64" },
+    { "name": "tolls", "data_type": "Float64" },
+    { "name": "congestion_surcharge", "data_type": "Float64" }
+  ]
+}

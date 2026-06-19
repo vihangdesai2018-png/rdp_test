@@ -1,0 +1,23 @@
+# LinkedIn draft — not part of the public cookbook
+docs/ARTICLE.md
+
+# Legacy smoke tests — not shipped
+old/
+
+# Accidental compile output at repo root
+io/
+*.class
+
+# Maven / local tooling
+target/
+.tools/
+
+# Downloaded and generated data (config templates under data/uber/config/ are tracked)
+data/uber/raw/
+data/uber/processed/
+data/uber/benchmark/
+data/uber/ml/
+data/uber/config/discovered_*.schema.json
+
+# Local task notes
+task_*.md
